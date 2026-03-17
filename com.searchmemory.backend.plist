@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  macOS launchd agent to auto-start the Search Memory backend on login.
+
+  SETUP:
+    1. Edit the paths below (replace /path/to/... with actual paths)
+    2. cp com.searchmemory.backend.plist ~/Library/LaunchAgents/
+    3. launchctl load ~/Library/LaunchAgents/com.searchmemory.backend.plist
+
+  UNINSTALL:
+    launchctl unload ~/Library/LaunchAgents/com.searchmemory.backend.plist
+    rm ~/Library/LaunchAgents/com.searchmemory.backend.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.searchmemory.backend</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <!-- Update this path to your Python executable (run: which python3) -->
+    <string>/path/to/python3</string>
+    <string>-m</string>
+    <string>uvicorn</string>
+    <string>main:app</string>
+    <string>--host</string>
+    <string>127.0.0.1</string>
+    <string>--port</string>
+    <string>8765</string>
+  </array>
+
+  <!-- Update to the absolute path of the backend/ directory -->
+  <key>WorkingDirectory</key>
+  <string>/path/to/search_for_anything/backend</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- Update to the absolute path of your .env file -->
+    <key>DOTENV_PATH</key>
+    <string>/path/to/search_for_anything/.env</string>
+  </dict>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <true/>
+
+  <key>StandardOutPath</key>
+  <string>/Users/USER/.search_memory/logs/server.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/USER/.search_memory/logs/error.log</string>
+</dict>
+</plist>
